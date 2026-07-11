@@ -1,0 +1,80 @@
+<!-- public/documentation.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Commerce API Documentation</title>
+</head>
+<body>
+    <h1>E-Commerce API</h1>
+    <p>This API allows you to manage products, orders, and users in an e-commerce platform.</p>
+
+    <h2>Endpoints:</h2>
+    <table border="1">
+        <tr>
+            <th>Request Method</th>
+            <th>URL</th>
+            <th>Response</th>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/</td>
+            <td>Returns a welcome message.</td>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/products</td>
+            <td>Returns a list of all products.</td>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/products/:id</td>
+            <td>Returns a product based on its ID.</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/products</td>
+            <td>Creates a new product.</td>
+        </tr>
+        <tr>
+            <td>PUT</td>
+            <td>/products/:id</td>
+            <td>Updates a product based on its ID.</td>
+        </tr>
+        <tr>
+            <td>DELETE</td>
+            <td>/products/:id</td>
+            <td>Deletes a product based on its ID.</td>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/users</td>
+            <td>Returns a list of all users.</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/users</td>
+            <td>Creates a new user.</td>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/users/:id</td>
+            <td>Returns user details based on ID.</td>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/orders</td>
+            <td>Returns a list of all orders.</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/orders</td>
+            <td>Creates a new order.</td>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/orders/:id</td>
+            <td>Returns order details based on its ID.</td>
+        </tr>
+    </table>
+</body>
+</html>

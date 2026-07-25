@@ -1,3 +1,8 @@
-node_modules
+node_modules/
 .env
+.log.txt
 log.txt
+.DS_Store
+npm-debug.log*
+.idea/
+.vscode/

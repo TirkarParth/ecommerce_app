@@ -1,80 +1,75 @@
-<!-- public/documentation.html -->
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>E-Commerce API Documentation</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Documentation · Lumen Mart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;650;700;800&family=Syne:wght@600;700;750&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    table { width: 100%; border-collapse: collapse; background: white; border-radius: 14px; overflow: hidden; }
+    th, td { border-bottom: 1px solid var(--line); padding: 0.75rem; text-align: left; vertical-align: top; }
+    th { background: rgba(26, 166, 139, 0.1); }
+    code { background: rgba(18,20,26,0.06); padding: 0.1rem 0.35rem; border-radius: 6px; }
+  </style>
 </head>
 <body>
-    <h1>E-Commerce API</h1>
-    <p>This API allows you to manage products, orders, and users in an e-commerce platform.</p>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <p class="brand-name">Lumen Mart</p>
+        <p class="brand-tag">API documentation</p>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="/">Storefront</a>
+      <a class="cart-pill" href="/cart.html">Cart <span data-cart-count>0</span></a>
+    </nav>
+  </header>
 
-    <h2>Endpoints:</h2>
-    <table border="1">
-        <tr>
-            <th>Request Method</th>
+  <main class="section">
+    <div class="panel">
+      <h1 style="margin-top:0;font-family:var(--font-display)">E-Commerce API</h1>
+      <p class="muted">JSON API for products, users, carts, and orders. Prefer the <code>/api/...</code> paths used by the storefront.</p>
+
+      <h2>Endpoints</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
             <th>URL</th>
-            <th>Response</th>
-        </tr>
-        <tr>
-            <td>GET</td>
-            <td>/</td>
-            <td>Returns a welcome message.</td>
-        </tr>
-        <tr>
-            <td>GET</td>
-            <td>/products</td>
-            <td>Returns a list of all products.</td>
-        </tr>
-        <tr>
-            <td>GET</td>
-            <td>/products/:id</td>
-            <td>Returns a product based on its ID.</td>
-        </tr>
-        <tr>
-            <td>POST</td>
-            <td>/products</td>
-            <td>Creates a new product.</td>
-        </tr>
-        <tr>
-            <td>PUT</td>
-            <td>/products/:id</td>
-            <td>Updates a product based on its ID.</td>
-        </tr>
-        <tr>
-            <td>DELETE</td>
-            <td>/products/:id</td>
-            <td>Deletes a product based on its ID.</td>
-        </tr>
-        <tr>
-            <td>GET</td>
-            <td>/users</td>
-            <td>Returns a list of all users.</td>
-        </tr>
-        <tr>
-            <td>POST</td>
-            <td>/users</td>
-            <td>Creates a new user.</td>
-        </tr>
-        <tr>
-            <td>GET</td>
-            <td>/users/:id</td>
-            <td>Returns user details based on ID.</td>
-        </tr>
-        <tr>
-            <td>GET</td>
-            <td>/orders</td>
-            <td>Returns a list of all orders.</td>
-        </tr>
-        <tr>
-            <td>POST</td>
-            <td>/orders</td>
-            <td>Creates a new order.</td>
-        </tr>
-        <tr>
-            <td>GET</td>
-            <td>/orders/:id</td>
-            <td>Returns order details based on its ID.</td>
-        </tr>
-    </table>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>GET</td><td><code>/api/health</code></td><td>Health check</td></tr>
+          <tr><td>GET</td><td><code>/api/products</code></td><td>List products (<code>?category=</code>, <code>?q=</code>)</td></tr>
+          <tr><td>GET</td><td><code>/api/products/:id</code></td><td>Get one product</td></tr>
+          <tr><td>POST</td><td><code>/api/products</code></td><td>Create product</td></tr>
+          <tr><td>PUT</td><td><code>/api/products/:id</code></td><td>Update product</td></tr>
+          <tr><td>DELETE</td><td><code>/api/products/:id</code></td><td>Delete product</td></tr>
+          <tr><td>GET</td><td><code>/api/users</code></td><td>List users</td></tr>
+          <tr><td>POST</td><td><code>/api/users</code></td><td>Register user</td></tr>
+          <tr><td>GET</td><td><code>/api/users/:id</code></td><td>Get user</td></tr>
+          <tr><td>POST</td><td><code>/api/cart</code></td><td>Create cart</td></tr>
+          <tr><td>GET</td><td><code>/api/cart/:cartId</code></td><td>Get cart</td></tr>
+          <tr><td>POST</td><td><code>/api/cart/:cartId/items</code></td><td>Add item <code>{ productId, quantity }</code></td></tr>
+          <tr><td>PUT</td><td><code>/api/cart/:cartId/items/:productId</code></td><td>Update quantity</td></tr>
+          <tr><td>DELETE</td><td><code>/api/cart/:cartId/items/:productId</code></td><td>Remove item</td></tr>
+          <tr><td>GET</td><td><code>/api/orders</code></td><td>List orders</td></tr>
+          <tr><td>POST</td><td><code>/api/orders</code></td><td>Create order from items + customer</td></tr>
+          <tr><td>GET</td><td><code>/api/orders/:id</code></td><td>Get order</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:1.25rem"><a class="btn btn-primary" href="/">Open storefront</a></p>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/cart.js"></script>
 </body>
 </html>

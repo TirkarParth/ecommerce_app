@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumen Mart — Everyday goods, carefully chosen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;650;700;800&family=Syne:wght@600;700;750&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <p class="brand-name">Lumen Mart</p>
+        <p class="brand-tag">Modern essentials</p>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="/#shop">Shop</a>
+      <a href="/documentation">API Docs</a>
+      <a class="cart-pill" href="/cart.html">Cart <span data-cart-count>0</span></a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Goods that feel considered.</h1>
+      <p>Browse a curated catalog of electronics, home, kitchen, and fashion — add to cart and checkout in minutes.</p>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="#shop">Shop the collection</a>
+        <a class="btn btn-ghost" href="/documentation">View API</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="section" id="shop">
+    <div class="section-head">
+      <div>
+        <h2>Shop</h2>
+        <p class="muted">Filter by category or search by name.</p>
+      </div>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search products…" />
+        <select id="category">
+          <option value="">All categories</option>
+        </select>
+      </div>
+    </div>
+    <div id="product-grid" class="product-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <strong>Lumen Mart</strong> · Demo ecommerce storefront powered by Express
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

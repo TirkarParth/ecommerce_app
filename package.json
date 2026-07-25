@@ -1,10 +1,12 @@
 {
   "name": "ecommerce_app",
   "version": "1.0.0",
-  "description": "A simple e-commerce app with Node.js",
+  "description": "Lumen Mart — a simple Node.js ecommerce storefront with Express APIs",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
@@ -13,7 +15,9 @@
   "keywords": [
     "ecommerce",
     "nodejs",
-    "api"
+    "express",
+    "api",
+    "storefront"
   ],
   "author": "Tirkar Parth",
   "license": "ISC",
@@ -22,7 +26,6 @@
   },
   "homepage": "https://github.com/TirkarParth/ecommerce_app#readme",
   "dependencies": {
-    "body-parser": "^2.2.0",
     "express": "^4.21.2",
     "morgan": "^1.10.0"
   }

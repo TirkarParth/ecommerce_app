@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout · Lumen Mart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;650;700;800&family=Syne:wght@600;700;750&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <p class="brand-name">Lumen Mart</p>
+        <p class="brand-tag">Modern essentials</p>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="/cart.html">Back to cart</a>
+      <a class="cart-pill" href="/cart.html">Cart <span data-cart-count>0</span></a>
+    </nav>
+  </header>
+
+  <main class="section">
+    <div class="section-head">
+      <h2>Checkout</h2>
+    </div>
+    <div class="checkout-grid">
+      <form class="panel" id="checkout-form">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" required placeholder="Alex Rivera" />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="alex@example.com" />
+        </div>
+        <div class="field">
+          <label for="address">Shipping address</label>
+          <textarea id="address" name="address" rows="3" required placeholder="Street, city, postal code"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Place order</button>
+        <p class="muted" id="checkout-error" role="alert" style="color:var(--danger);margin-top:0.75rem"></p>
+      </form>
+      <aside class="panel" id="summary"></aside>
+    </div>
+    <div class="panel" id="success" hidden style="margin-top:1rem"></div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

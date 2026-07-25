@@ -1,92 +1,45 @@
 const express = require('express');
-const bodyParser = require('body-parser');
 const path = require('path');
 const morgan = require('morgan');
 
+const productsRouter = require('./routes/products');
+const usersRouter = require('./routes/users');
+const ordersRouter = require('./routes/orders');
+const cartRouter = require('./routes/cart');
+
 const app = express();
-const port = 8080;
+const port = process.env.PORT || 8080;
 
-app.use(bodyParser.json());
-app.use(morgan('common'));
-app.use(express.static('public'));
+app.use(express.json());
+app.use(morgan('dev'));
+app.use(express.static(path.join(__dirname, 'public')));
 
-// Sample data for products, users, and orders (for demonstration purposes)
-const products = [
-    { id: 1, name: "Smartphone", price: 699, category: "Electronics" },
-    { id: 2, name: "Laptop", price: 1299, category: "Electronics" }
-];
-const users = [
-    { id: 1, name: "John Doe", email: "john@example.com" },
-    { id: 2, name: "Jane Smith", email: "jane@example.com" }
-];
-const orders = [
-    { id: 1, userId: 1, productId: 1, quantity: 2 },
-    { id: 2, userId: 2, productId: 2, quantity: 1 }
-];
-
-// Routes
-
-// Home route
-app.get('/', (req, res) => {
-    res.send("Welcome to the E-Commerce App! Browse our products and shop with ease.");
+app.get('/api/health', (_req, res) => {
+  res.json({ status: 'ok', app: 'Lumen Mart', version: '1.0.0' });
 });
 
-// GET all products
-app.get('/products', (req, res) => {
-    res.send('Successful GET request returning data on all products');
+app.use('/api/products', productsRouter);
+app.use('/api/users', usersRouter);
+app.use('/api/orders', ordersRouter);
+app.use('/api/cart', cartRouter);
+
+// Backwards-compatible aliases from the original stub docs
+app.use('/products', productsRouter);
+app.use('/users', usersRouter);
+app.use('/orders', ordersRouter);
+
+app.get('/documentation', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'documentation.html'));
 });
 
-// GET a product by ID
-app.get('/products/:id', (req, res) => {
-    res.send(`Successful GET request returning data on product with ID: ${req.params.id}`);
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api/')) {
+    return res.status(404).json({ error: 'Not found' });
+  }
+  // Let static assets 404 naturally; HTML routes fall through to index for simple pages
+  return next();
 });
 
-// POST a new product
-app.post('/products', (req, res) => {
-    res.send('Successful POST request to create a new product');
-});
-
-// PUT (update) a product by ID
-app.put('/products/:id', (req, res) => {
-    res.send(`Successful PUT request to update product with ID: ${req.params.id}`);
-});
-
-// DELETE a product by ID
-app.delete('/products/:id', (req, res) => {
-    res.send(`Successful DELETE request to remove product with ID: ${req.params.id}`);
-});
-
-// GET all users
-app.get('/users', (req, res) => {
-    res.send('Successful GET request returning data on all users');
-});
-
-// POST a new user
-app.post('/users', (req, res) => {
-    res.send('Successful POST request to create a new user');
-});
-
-// GET a user by ID
-app.get('/users/:id', (req, res) => {
-    res.send(`Successful GET request returning data on user with ID: ${req.params.id}`);
-});
-
-// GET all orders
-app.get('/orders', (req, res) => {
-    res.send('Successful GET request returning data on all orders');
-});
-
-// POST a new order
-app.post('/orders', (req, res) => {
-    res.send('Successful POST request to create a new order');
-});
-
-// GET an order by ID
-app.get('/orders/:id', (req, res) => {
-    res.send(`Successful GET request returning data on order with ID: ${req.params.id}`);
-});
-
-// Start Server
 app.listen(port, () => {
-    console.log(`Server running at http://localhost:${port}`);
+  console.log(`Lumen Mart running at http://localhost:${port}`);
 });

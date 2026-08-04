@@ -1,15 +1,15 @@
 import { getAdvantagePlayer } from "./getAdvantagePlayer";
+import { getWinner } from "./getWinner";
 import { isDeuce } from "./isDeuce";
-import { isGameWon } from "./isGameWon";
 
 /** Build the notification message under the scoreboard. */
 export function getScoreNotification(playerOnePoints: number, playerTwoPoints: number): string {
-  if (isGameWon(playerOnePoints, playerTwoPoints)) {
-    if (playerOnePoints > playerTwoPoints) {
-      return "Game over — Player 1 wins the game.";
-    } else {
-      return "Game over — Player 2 wins the game.";
-    }
+  const winner = getWinner(playerOnePoints, playerTwoPoints);
+
+  if (winner === "Player 1") {
+    return "Game over — Player 1 wins the game.";
+  } else if (winner === "Player 2") {
+    return "Game over — Player 2 wins the game.";
   } else if (isDeuce(playerOnePoints, playerTwoPoints)) {
     return "Deuce — next point is advantage.";
   } else {

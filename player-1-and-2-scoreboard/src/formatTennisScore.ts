@@ -1,16 +1,16 @@
 import { formatSimpleScore } from "./formatSimpleScore";
 import { getAdvantagePlayer } from "./getAdvantagePlayer";
+import { getWinner } from "./getWinner";
 import { isDeuce } from "./isDeuce";
-import { isGameWon } from "./isGameWon";
 
 /** Build the tennis call shown on the scoreboard. */
 export function formatTennisScore(playerOnePoints: number, playerTwoPoints: number): string {
-  if (isGameWon(playerOnePoints, playerTwoPoints)) {
-    if (playerOnePoints > playerTwoPoints) {
-      return "Player 1 wins";
-    } else {
-      return "Player 2 wins";
-    }
+  const winner = getWinner(playerOnePoints, playerTwoPoints);
+
+  if (winner === "Player 1") {
+    return "Player 1 wins";
+  } else if (winner === "Player 2") {
+    return "Player 2 wins";
   } else if (isDeuce(playerOnePoints, playerTwoPoints)) {
     return "deuce";
   } else {

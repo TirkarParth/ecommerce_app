@@ -27,6 +27,11 @@ function App() {
     }
   }
 
+  function resetGame() {
+    setPlayerOnePoints(0);
+    setPlayerTwoPoints(0);
+  }
+
   return (
     <main className="scoreboard-container">
       <h1>Player 1 and 2</h1>
@@ -42,9 +47,12 @@ function App() {
         <button type="button" onClick={scorePointForPlayerTwo} disabled={gameOver}>
           Point for Player 2
         </button>
+        <button type="button" className="reset" onClick={resetGame}>
+          Reset Game
+        </button>
       </section>
 
-      <p className="notification">{notification}</p>
+      <p className={gameOver ? "notification winner" : "notification"}>{notification}</p>
     </main>
   );
 }

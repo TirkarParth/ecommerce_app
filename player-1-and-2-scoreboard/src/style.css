@@ -53,6 +53,11 @@ button:hover {
   background: #3a52c4;
 }
 
+button:disabled {
+  background: #9aa6d8;
+  cursor: not-allowed;
+}
+
 .notification {
   margin-top: 18px;
   font-weight: 600;

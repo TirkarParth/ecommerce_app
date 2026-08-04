@@ -1,37 +1,46 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { formatTennisScore } from "./formatTennisScore";
+import { getScoreNotification } from "./getScoreNotification";
+import { isGameWon } from "./isGameWon";
 
 function App() {
-  const [playerOneScore, setPlayerOneScore] = useState(0);
-  const [playerTwoScore, setPlayerTwoScore] = useState(0);
+  const [playerOnePoints, setPlayerOnePoints] = useState(0);
+  const [playerTwoPoints, setPlayerTwoPoints] = useState(0);
 
-  const notification = useMemo(() => {
-    if (playerOneScore === playerTwoScore) {
-      return "It is a tie right now.";
+  const boardText = formatTennisScore(playerOnePoints, playerTwoPoints);
+  const notification = getScoreNotification(playerOnePoints, playerTwoPoints);
+  const gameOver = isGameWon(playerOnePoints, playerTwoPoints);
+
+  function scorePointForPlayerOne() {
+    if (gameOver) {
+      return;
+    } else {
+      setPlayerOnePoints((points) => points + 1);
     }
+  }
 
-    if (playerOneScore > playerTwoScore) {
-      return "Player 1 is leading.";
+  function scorePointForPlayerTwo() {
+    if (gameOver) {
+      return;
+    } else {
+      setPlayerTwoPoints((points) => points + 1);
     }
-
-    return "Player 2 is leading.";
-  }, [playerOneScore, playerTwoScore]);
+  }
 
   return (
     <main className="scoreboard-container">
       <h1>Player 1 and 2</h1>
 
       <section className="score-board">
-        <p>
-          Score Board: Player 1 - {playerOneScore} | Player 2 - {playerTwoScore}
-        </p>
+        <p>Score Board: {boardText}</p>
       </section>
 
       <section className="actions">
-        <button type="button" onClick={() => setPlayerOneScore((score) => score + 1)}>
-          Add Score to Player 1
+        <button type="button" onClick={scorePointForPlayerOne} disabled={gameOver}>
+          Point for Player 1
         </button>
-        <button type="button" onClick={() => setPlayerTwoScore((score) => score + 1)}>
-          Add Score to Player 2
+        <button type="button" onClick={scorePointForPlayerTwo} disabled={gameOver}>
+          Point for Player 2
         </button>
       </section>
 

@@ -58,7 +58,20 @@ button:disabled {
   cursor: not-allowed;
 }
 
+button.reset {
+  background: #2f3b5c;
+}
+
+button.reset:hover {
+  background: #243049;
+}
+
 .notification {
   margin-top: 18px;
   font-weight: 600;
+}
+
+.notification.winner {
+  color: #1a7a3c;
+  font-size: 1.05rem;
 }

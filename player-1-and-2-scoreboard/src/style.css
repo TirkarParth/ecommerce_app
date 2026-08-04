@@ -1,0 +1,59 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f2f5ff;
+  color: #1f2a44;
+}
+
+#root {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.scoreboard-container {
+  width: min(560px, 100%);
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(31, 42, 68, 0.12);
+  text-align: center;
+}
+
+.score-board {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 18px 0;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: #fff;
+  background: #4a63d8;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #3a52c4;
+}
+
+.notification {
+  margin-top: 18px;
+  font-weight: 600;
+}

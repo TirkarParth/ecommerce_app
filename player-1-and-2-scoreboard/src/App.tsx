@@ -35,6 +35,7 @@ function App() {
   return (
     <main className="scoreboard-container">
       <h1>Player 1 and 2</h1>
+      <p className="subtitle">Tennis scoring</p>
 
       <section className="score-board">
         <p>Score Board: {boardText}</p>
